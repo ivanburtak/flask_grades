@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}{{ action }} Grade{% endblock %}
+{% block content %}
+<h1>{{ action }} Grade</h1>
+<form method="post">
+	{{ form.hidden_tag() }}
+	<div class="mb-3">
+		{{ form.score.label(class_='form-label') }}
+		{{ form.score(class_='form-control') }}
+		{% for err in form.score.errors %}<div class="text-danger">{{ err }}</div>{% endfor %}
+	</div>
+	<div class="mb-3">
+		{{ form.subject_id.label(class_='form-label') }}
+		{{ form.subject_id(class_='form-select') }}
+		{% for err in form.subject_id.errors %}<div class="text-danger">{{ err }}</div>{% endfor %}
+	</div>
+	<div class="mb-3">
+		{{ form.comment.label(class_='form-label') }}
+		{{ form.comment(class_='form-control') }}
+	</div>
+	<button class="btn btn-primary">{{ action }}</button>
+	<a class="btn btn-secondary" href="{{ url_for('grades.index') }}">Cancel</a>
+</form>
+{% endblock %}
